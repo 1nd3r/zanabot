@@ -1,0 +1,38 @@
+<!-- templates/register.html -->
+<!-- Built by [Your Name] for Kenyan youth mental health -->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>ZanaBot - Register</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='styles.css') }}">
+</head>
+<body>
+    <div class="container">
+        <h1>ZanaBot Registration</h1>
+        <form method="POST" class="signin-form">
+            <label for="username">Jina la Mtumiaji (Username):</label>
+            <input type="text" id="username" name="username" required>
+            <label for="password">Nenosiri (Password):</label>
+            <input type="password" id="password" name="password" required>
+            <label for="confirm">Thibitisha Nenosiri (Confirm Password):</label>
+            <input type="password" id="confirm" name="confirm" required>
+            <label for="language">Lugha (Language):</label>
+            <select id="language" name="language">
+                <option value="en">English</option>
+                <option value="sw">Swahili</option>
+            </select>
+            <button type="submit">Jisajili / Register</button>
+            {% if error %}
+                <div class="error">{{ error }}</div>
+            {% endif %}
+            {% if message %}
+                <div class="success">{{ message }}</div>
+            {% endif %}
+        </form>
+        <footer>
+            <small>Already have an account? <a href="/">Sign In</a></small>
+        </footer>
+    </div>
+</body>
+</html> 

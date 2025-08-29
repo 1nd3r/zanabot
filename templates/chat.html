@@ -1,0 +1,94 @@
+<!-- templates/chat.html -->
+<!-- Built by [Your Name] for Kenyan youth mental health -->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>ZanaBot - Chat</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='styles.css') }}">
+    <script>
+        let chatHistory = [];
+        let loadingBubbleId = null;
+        function addMessage(sender, text, isLoading=false) {
+            const id = Date.now() + Math.random();
+            chatHistory.push({sender, text, isLoading, id});
+            renderChat();
+            return id;
+        }
+        function updateMessageById(id, newText, isLoading=false) {
+            const msg = chatHistory.find(m => m.id === id);
+            if (msg) {
+                msg.text = newText;
+                msg.isLoading = isLoading;
+                renderChat();
+            }
+        }
+        function renderChat() {
+            const chatBox = document.getElementById('chatBox');
+            chatBox.innerHTML = '';
+            chatHistory.forEach(msg => {
+                const bubble = document.createElement('div');
+                bubble.className = 'bubble ' + (msg.sender === 'user' ? 'user-bubble' : 'bot-bubble');
+                if (msg.isLoading) {
+                    bubble.innerHTML = `<span class='avatar'>🤖</span><span class='bubble-text'><span class='loading-dots'><span>.</span><span>.</span><span>.</span></span></span>`;
+                } else {
+                    bubble.innerHTML = `<span class='avatar'>${msg.sender === 'user' ? '🧑' : '🤖'}</span><span class='bubble-text'>${msg.text}</span>`;
+                }
+                chatBox.appendChild(bubble);
+            });
+            chatBox.scrollTop = chatBox.scrollHeight;
+        }
+        function sendMessage() {
+            const input = document.getElementById('queryInput');
+            const text = input.value.trim();
+            if (!text) return false;
+            addMessage('user', text);
+            input.value = '';
+            // Add loading bubble and keep its id
+            loadingBubbleId = addMessage('bot', '', true);
+            fetch('/query', {
+                method: 'POST',
+                headers: {'Content-Type': 'application/json'},
+                body: JSON.stringify({query: text})
+            })
+            .then(res => res.json().then(data => ({status: res.status, data})))
+            .then(({status, data}) => {
+                if (status !== 200 && data.error) {
+                    updateMessageById(loadingBubbleId, data.error, false);
+                } else {
+                    updateMessageById(loadingBubbleId, data.response, false);
+                }
+                loadingBubbleId = null;
+            })
+            .catch(err => {
+                updateMessageById(loadingBubbleId, 'Network error. Please try again.', false);
+                loadingBubbleId = null;
+            });
+            return false;
+        }
+        window.onload = function() {
+            // Initial greeting with more human warmth
+            addMessage('bot', 'Hi there! I\'m Zana, your personal mental health companion. I\'m here to listen, support, and chat with you about whatever\'s on your mind. This is a safe space where you can be completely honest about how you\'re feeling - no judgment, just care and understanding. How are you doing today? 💙');
+        };
+    </script>
+</head>
+<body>
+    <div class="container chat-app">
+        <header>
+            <h2>ZanaBot - Karibu, {{ username }}</h2>
+            <nav>
+                <a href="/edit_profile" class="nav-link">Edit Profile</a>
+                <a href="/logout" class="logout">Toka / Logout</a>
+            </nav>
+        </header>
+        <div id="chatBox" class="chat-box-bubbles"></div>
+        <form onsubmit="return sendMessage();" class="chat-form chat-form-bubble">
+            <input type="text" id="queryInput" placeholder="Type your message..." autocomplete="off" required>
+            <button type="submit">Send</button>
+        </form>
+        <footer>
+            <small>I coded this to support my community's mental health</small>
+        </footer>
+    </div>
+</body>
+</html> 

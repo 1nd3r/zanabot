@@ -1,0 +1,51 @@
+<!-- templates/index.html -->
+<!-- Built by [Your Name] for Kenyan youth mental health -->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>ZanaBot - Sign In</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='styles.css') }}">
+</head>
+<body>
+    <div class="container">
+        <h1>ZanaBot</h1>
+        <form method="POST" class="signin-form">
+            <label for="username">Jina la Mtumiaji (Username):</label>
+            <input type="text" id="username" name="username" required>
+            <label for="password">Nenosiri (Password):</label>
+            <input type="password" id="password" name="password" required>
+            <button type="submit">Ingia / Sign In</button>
+            {% if error %}
+                <div class="error">{{ error }}</div>
+            {% endif %}
+        </form>
+        <footer>
+            <small>Built by [Your Name] for Kenyan youth mental health<br>
+            <a href="/register">Create an account / Jisajili</a></small>
+        </footer>
+    </div>
+
+    <!-- Firebase App (the core Firebase SDK) -->
+    <script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-app-compat.js"></script>
+    <!-- Firebase Analytics -->
+    <script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-analytics-compat.js"></script>
+
+    <script>
+      // Your web app's Firebase configuration
+      const firebaseConfig = {
+        apiKey: "AIzaSyDJB8Av1VCkYKEEgzXaOiU-Z987TSQvnAI",
+        authDomain: "zanabot-304ce.firebaseapp.com",
+        projectId: "zanabot-304ce",
+        storageBucket: "zanabot-304ce.firebasestorage.app",
+        messagingSenderId: "1066605431741",
+        appId: "1:1066605431741:web:ef9182c9ba31ce83b0a0d4",
+        measurementId: "G-LSQ7Y4TJ2T"
+      };
+
+      // Initialize Firebase
+      const app = firebase.initializeApp(firebaseConfig);
+      const analytics = firebase.analytics();
+    </script>
+</body>
+</html> 
